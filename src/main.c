@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
+#include "entropy.h"
+
 
 int main(int argc, char* argv[]){
 	/**
@@ -29,6 +33,15 @@ int main(int argc, char* argv[]){
 	/** @} */
 	rewind(ptr);		
 	printf("SUCCESS");
+	struct entropy_info info = create_info(ptr);
+	if (info.total){
+		printf("%" PRIu64 "всего байт.\n", info.total);
+		for (int i = 0; i < 256; i++){
+			printf("%" PRIu64 " - вероятность байта %i.\n", info.count[i], i);
+		}
+	} else {
+		return 1;
+	}
 	fclose(ptr);
 	return 0;
 }
