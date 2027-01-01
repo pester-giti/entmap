@@ -32,14 +32,15 @@ int main(int argc, char* argv[]){
 	}
 	/** @} */
 	rewind(ptr);		
-	printf("SUCCESS");
 	struct entropy_info info = create_info(ptr);
 	if (info.total){
-		printf("%" PRIu64 "всего байт.\n", info.total);
+		printf("%" PRIu64 " - всего байт.\n", info.total);
 		for (int i = 0; i < 256; i++){
-			printf("%" PRIu64 " - вероятность байта %i.\n", info.count[i], i);
+			printf("%" PRIu64 " - количество байта %i.\n", info.count[i], i);
 		}
 	} else {
+		perror("entmap");
+		fclose(ptr);
 		return 1;
 	}
 	fclose(ptr);
