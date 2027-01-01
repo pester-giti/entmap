@@ -7,20 +7,27 @@ int main(int argc, char* argv[]){
 	 * @{
 	 */
 	if (argc < 2) {
-		printf("No file name.\nUsage: entmap [OPTIONS] [FILENAME]\n");
+		fprintf(stderr, "No file name.\nUsage: entmap [OPTIONS] [FILENAME]\n");
 		return 1;
+	
 	}
 	FILE* ptr = fopen(argv[argc - 1], "rb");
 	if (!ptr){
-		printf("Error: No such file.\n");
+		perror("entmap");
 		return 1;
 	}
 	if (fgetc(ptr) == EOF){
-		printf("Error: Expected a non-empty file, got an empty file or a directory.\n");
+		if (ferror(ptr)){
+			perror("entmap");
+		}
+		else {
+			fprintf(stderr, "entmap: Empty file\n");
+		}
 		fclose(ptr);
 		return 1;
 	}
-	/**  @} */
+	/** @} */
+	rewind(ptr);		
 	printf("SUCCESS");
 	fclose(ptr);
 	return 0;
