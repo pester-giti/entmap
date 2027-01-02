@@ -11,7 +11,7 @@ int main(int argc, char* argv[]){
 	 * @{
 	 */
 	if (argc < 2) {
-		fprintf(stderr, "No file name.\nUsage: entmap [OPTIONS] [FILENAME]\n");
+		fprintf(stderr, "No file name\nUsage: entmap [OPTIONS] [FILENAME]\n");
 		return 1;
 	
 	}
@@ -20,28 +20,24 @@ int main(int argc, char* argv[]){
 		perror("entmap");
 		return 1;
 	}
-	if (fgetc(ptr) == EOF){
-		if (ferror(ptr)){
-			perror("entmap");
-		}
-		else {
-			fprintf(stderr, "entmap: Empty file\n");
-		}
-		fclose(ptr);
-		return 1;
-	}
 	/** @} */
-	rewind(ptr);		
 	struct entropy_info info = create_info(ptr);
-	if (info.total){
-		printf("%" PRIu64 " - всего байт.\n", info.total);
-		for (int i = 0; i < 256; i++){
-			printf("%" PRIu64 " - количество байта %i.\n", info.count[i], i);
-		}
-	} else {
+	
+	if (ferror(ptr)){
 		perror("entmap");
 		fclose(ptr);
 		return 1;
+	} else{
+		if (info.total == 0){
+			fprintf(stderr, "entmap: Empty file\n");
+			fclose(ptr);
+			return 1;
+		} else {
+			printf("%" PRIu64 " - bytes at all.\n", info.total);
+			for (int i = 0; i < 256; i++){
+				printf("%" PRIu64 " - count of %i byte.\n", info.count[i], i);
+			}
+		}
 	}
 	fclose(ptr);
 	return 0;
